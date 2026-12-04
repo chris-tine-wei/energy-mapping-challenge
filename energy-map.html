@@ -37,7 +37,7 @@
 .panel[hidden] { display: none; }
 .panel-close {
   position: absolute; top: 12px; right: 16px;
-  border: none; background: #E8F1F2; width: 40px; height: 40px;
+  border: none; background: #E8F1F2; width: 44px; height: 44px;
   border-radius: 50%; font-size: 18px; cursor: pointer;
 }
 .panel h2 { font-family: var(--font-heading); margin: 0 24px 14px 0; }
@@ -68,23 +68,13 @@
 .trend-label { font-size: 12px; font-weight: 700; color: #5B6372; text-transform: uppercase; letter-spacing: .04em; margin-top: 4px; }
 .trend { display: flex; align-items: flex-end; gap: 4px; }
 .tb { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-end; gap: 2px; }
-.tb i { display: block; border-radius: 3px 3px 0 0; }
-.tb.sun i, .k-sun { background: #EA168E; }
-.tb.wind i, .k-wind { background: #1EAFED; }
 .tstack { display: flex; flex-direction: column; border-radius: 3px 3px 0 0; overflow: hidden; }
 .tstack i { display: block; min-height: 0; }
-.tstack i.sun { background: #EA168E; }
-.tstack i.wind { background: #1EAFED; }
+.tstack i.both { background: #8462BD; flex: 1; }  /* purple: halfway between the sun pink and the wind blue */
 .tv { font-size: 11px; font-weight: 700; color: #333745; text-align: center; min-height: 13px; }
 .trend-empty { font-size: 14px; color: #5B6372; padding: 8px 0; }
 .tstack.none { height: 3px; background: #D9DEE6; border-radius: 2px; }
-.sticker-icons { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.sticker-icons svg { width: 22px; height: 22px; display: block; }
-.sticker-icons .off { opacity: .18; filter: grayscale(1); }
 .td { font-size: 12px; font-weight: 500; color: #5B6372; text-align: center; white-space: nowrap; }
-.trend-key { display: flex; gap: 12px; font-size: 12px; font-weight: 600; color: #5B6372; }
-.trend-key span { display: inline-flex; align-items: center; gap: 5px; }
-.trend-key i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
 .tv { font-size: 12px; font-weight: 600; color: #5B6372; text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
 #totalBar {
   flex: 0 0 auto;
@@ -131,10 +121,11 @@
 }
 .reading-label { font-size: 12px; font-weight: 700; color: #5B6372; text-transform: uppercase; letter-spacing: .04em; }
 .reading-pct { font-size: 18px; font-weight: 800; color: #333745; }
+.reading-pct .per-day { display: block; font-size: 12px; font-weight: 600; color: #5B6372; text-align: center; }
 .dial { width: 100%; max-width: 150px; height: auto; }
 .dial-end { font: 600 12px 'Roboto', sans-serif; fill: #5B6372; }
 #hint {
-  position: fixed; top: 78px; left: 50%; transform: translateX(-50%);
+  position: fixed; top: calc(var(--header-h, 72px) + 6px); left: 50%; transform: translateX(-50%); /* sits just under the header, even when the header wraps onto two rows on a tablet */
   background: #FFFFFF; border: 1px solid rgba(51,55,69,0.14);
   box-shadow: 0 4px 14px rgba(0,0,0,.12); padding: 8px 16px;
   border-radius: 999px; font-weight: 700; font-size: 13px;
@@ -231,7 +222,7 @@ header {
 .log-header-btn { background: #1EAFED; color: #fff; }
 a.compare-btn, a.panel-btn { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; text-decoration: none; text-align: center; }
 a.compare-btn:focus-visible, a.panel-btn:focus-visible { outline: 3px solid #333745; outline-offset: 2px; }
-.compare-bar { position: fixed; top: 96px; left: 50%; transform: translateX(-50%); z-index: 1100; background: #333745; color: #fff; border-radius: 999px; padding: 10px 12px 10px 20px; display: flex; align-items: center; gap: 14px; font-weight: 700; box-shadow: 0 6px 20px rgba(0,0,0,.25); max-width: 92vw; }
+.compare-bar { position: fixed; top: calc(var(--header-h, 72px) + 24px); left: 50%; transform: translateX(-50%); z-index: 1100; background: #333745; color: #fff; border-radius: 999px; padding: 10px 12px 10px 20px; display: flex; align-items: center; gap: 14px; font-weight: 700; box-shadow: 0 6px 20px rgba(0,0,0,.25); max-width: 92vw; }
 .compare-bar[hidden] { display: none; }
 .compare-cancel { border: 0; border-radius: 999px; background: #fff; color: #333745; font: 700 14px 'Roboto', sans-serif; padding: 10px 16px; min-height: 44px; cursor: pointer; }
 .modal { position: fixed; inset: 0; z-index: 2000; background: rgba(51,55,69,.5); display: flex; align-items: center; justify-content: center; padding: 16px; }
@@ -258,9 +249,7 @@ table.cmp td.span { text-align: center; }
 .cmp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 select.lf-text { appearance: auto; }
 .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
-@media (max-width: 560px) { .total-co2 { border-left: 0; padding-left: 0; } .total-number { font-size: 32px; } .compare-bar { top: 130px; } }
-.tstack.none.zero-wind { background: #1EAFED; }
-.tstack.none.zero-sun { background: #EA168E; }
+@media (max-width: 560px) { .total-co2 { border-left: 0; padding-left: 0; } .total-number { font-size: 32px; } }
 .reading-word { font-size: 14px; font-weight: 700; color: #5B6372; margin-top: -4px; }
 @media (max-width: 420px) { .td, .tv { font-size: 11px; } .trend { gap: 2px; } }
 
@@ -301,7 +290,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
       <p class="brand-subtitle">Tracking clean energy generated by local schools</p>
     </div>
   </div>
-  <div class="header-actions"><div class="find-wrap"><input id="findInput" class="find-input" type="search" placeholder="Find your school" aria-label="Find your school by name" autocomplete="off"><ul id="findList" class="find-list" role="listbox" hidden></ul></div><a class="compare-btn log-header-btn" id="logHeaderBtn" href="https://sustaineducation.org/energy-map-portal/" target="_top" rel="noopener">Go to my portal</a><button class="compare-btn" id="compareBtn" type="button">Compare schools</button></div>
+  <div class="header-actions"><div class="find-wrap"><input id="findInput" class="find-input" type="search" placeholder="Find your school" aria-label="Find your school by name" autocomplete="off"><ul id="findList" class="find-list" role="listbox" hidden></ul></div><a class="compare-btn log-header-btn" id="logHeaderBtn" href="https://sustaineducation.org/energy-map-portal/" target="_blank" rel="noopener">Go to my portal</a><button class="compare-btn" id="compareBtn" type="button">Compare schools</button></div>
 </header>
   <div id="map"></div>
   <div id="totalBar"></div>
@@ -330,47 +319,32 @@ L.tileLayer('https://basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png?key=cb1_4f1
 const PORTAL_URL = 'https://sustaineducation.org/energy-map-portal/';
 const API_URL = 'https://script.google.com/macros/s/AKfycbwEGWzVVU6ySlKbe2to-H8_tQkYATB-vHoSsFi62l_ndXTNONfPmJ9Upe3n4UlPbC0/exec';
 
-// Dial ranges, as set by Beth: the sun dial runs from 0 to 1200 on the light meter and the wind dial from 0 to 12 m/s (as read in the school yard).
-const SOLAR_MAX_LUX = 1200;
+// Dial ranges, as set by Beth: the sun dial runs from 0 to 1200 on the light meter screen and the wind dial from 0 to 12 m/s (as read in the school yard).
+const SOLAR_MAX_READING = 1200;
 const WIND_MAX_MS = 12;
 
-// Energy formulas, as set by Beth (Nov 2026). Both give kWh per day.
-// Solar: (sun reading x 0.0079 to turn lux into W/m2) x 500 m2 of panels x 20% efficiency x 7.64 hours of sun / 1000
+// Energy formulas, as set by Beth (Nov and Dec 2026). Both give kWh per day.
+// Solar: (number on the light meter x 100 = lux) x 0.0079 (lux into W/m2) x 500 m2 of panels x 20% efficiency x 7.64 hours of sun / 1000
 // Wind:  (speed^3 x 1.225 kg/m3 air / 2) x 962 m2 rotor x 30% efficiency x 4 hours at this speed / 1000
 //        (a mid-size turbine in the pupils' town, not in the school yard). The / 1000 turns watt-hours into kWh.
-// SUN METER UNIT. Beth's formula treats the school light meter reading as lux. 0.0079 turns lux into W/m2. This is what Beth asked for.
-// Review idea only: if the meter really reads W/m2, each reading counts as 1 and the sun numbers become about 127 times bigger. Add ?units=wm2 to the address to see it.
-// The Sheet script and the portal must use the same number.
-const REVIEW_QUERY = typeof location !== 'undefined' ? (location.search || '') : '';
-const SUN_PREVIEW_WM2 = /[?&]units=wm2(&|#|$)/.test(REVIEW_QUERY);   // review only: shows the sun number treated as W/m2 instead of lux
-const WIND_PREVIEW_NEW = /[?&]wind=new(&|#|$)/.test(REVIEW_QUERY);   // review only: shows the NEW wind idea (wind counted stronger, smooth start). Without it the map uses the wind formula the team saw last time.
-const WM2_PER_READING = SUN_PREVIEW_WM2 ? 1 : 0.0079, PANEL_M2 = 500, PANEL_EFF = 0.2, SUN_HOURS = 7.64;
-if ((SUN_PREVIEW_WM2 || WIND_PREVIEW_NEW) && typeof document !== 'undefined') document.addEventListener('DOMContentLoaded', () => {
-  const t = document.createElement('div');
-  t.textContent = 'Preview: ' + [SUN_PREVIEW_WM2 ? 'sun read as W/m²' : '', WIND_PREVIEW_NEW ? 'new wind idea' : ''].filter(Boolean).join(' and ');
-  t.style.cssText = 'position:fixed;left:50%;bottom:6px;transform:translateX(-50%);z-index:99999;background:#222;color:#fff;font:600 12px Roboto,sans-serif;padding:4px 10px;border-radius:12px;opacity:.85;pointer-events:none';
-  document.body.appendChild(t);
-});
-const SOLAR_KWH_PER_LUX = (WM2_PER_READING * PANEL_M2 * PANEL_EFF * SUN_HOURS) / 1000;
-function luxTokWh(lux) { return lux * SOLAR_KWH_PER_LUX; }
-const SOLAR_MAX_KWH = SOLAR_MAX_LUX * SOLAR_KWH_PER_LUX; // top of the sun dial, in kWh for one day
+// SUN METER. The school light meter is set to "X100", so the number on its screen is multiplied by 100 to get lux (Beth, 4 Dec 2026).
+// A screen number of 26 means 2,600 lux. The Sheet and the portal keep the screen number as it is, and the map multiplies by 100.
+// The Sheet script and the portal must use the same numbers.
+const METER_X = 100, LUX_TO_WM2 = 0.0079, PANEL_M2 = 500, PANEL_EFF = 0.2, SUN_HOURS = 7.64;
+const SOLAR_KWH_PER_READING = (METER_X * LUX_TO_WM2 * PANEL_M2 * PANEL_EFF * SUN_HOURS) / 1000;
+function sunTokWh(reading) { return Math.round(reading) * SOLAR_KWH_PER_READING; }   // the meter shows whole numbers, so a typed 43.2 counts as 43
+const SOLAR_MAX_KWH = SOLAR_MAX_READING * SOLAR_KWH_PER_READING; // top of the sun dial, in kWh for one day
 const AIR_DENSITY = 1.225, ROTOR_M2 = 962, WIND_EFF = 0.3, WIND_HOURS = 4;
-const WIND_CUT_IN = 3; // m/s at turbine height. A real turbine does not turn below about 3 to 4 m/s, so it makes no energy.
-// Children measure in the school yard, near the ground. A turbine sits much higher, where the wind is stronger.
-// A standard wind-height rule says about 1.7 to 2.3 times, so we use 2. This is an estimate and someone who knows wind should check it.
-const WIND_HEIGHT_FACTOR = WIND_PREVIEW_NEW ? 2 : 1;   // 1 = the wind formula from last time. 2 = the new idea (only with ?wind=new).
+const WIND_CUT_IN = 3; // m/s. A real turbine does not turn below about 3 to 4 m/s, so it makes no energy.
 // Readings above 12 m/s are counted as 12 m/s, because the wind meter cannot read higher (a bigger number is usually a missing decimal point).
-// A turbine also makes its full power at about 12 m/s, so the speed at turbine height is capped at 12 m/s too.
-// Below 3 m/s there is no energy. Above it the energy grows smoothly from 0 (the energy at 3 m/s is taken off), so it does not jump.
 function windTokWh(ms) {
   if (!(ms >= 0)) return 0;
-  const yard = Math.min(ms, WIND_MAX_MS);
-  const v = Math.min(yard * WIND_HEIGHT_FACTOR, WIND_MAX_MS);
+  const v = Math.min(ms, WIND_MAX_MS);
   if (!(v >= WIND_CUT_IN)) return 0;
-  const cubed = WIND_PREVIEW_NEW ? v * v * v - WIND_CUT_IN * WIND_CUT_IN * WIND_CUT_IN : v * v * v;
-  return ((cubed * AIR_DENSITY / 2) * ROTOR_M2 * WIND_EFF * WIND_HOURS) / 1000;
+  return ((v * v * v * AIR_DENSITY / 2) * ROTOR_M2 * WIND_EFF * WIND_HOURS) / 1000;
 }
-function readingTokWh(type, v) { const k = type === 'solar' ? luxTokWh(v) : windTokWh(v); return Math.round(k * 10000) / 10000; }
+const WIND_MAX_KWH = windTokWh(WIND_MAX_MS); // top of the wind dial, in kWh for one day
+function readingTokWh(type, v) { const k = type === 'solar' ? sunTokWh(v) : windTokWh(v); return Math.round(k * 10000) / 10000; }
 
 // Carbon figures, in kg per kWh of electricity.
 // grid = the UK's average electricity in 2024, 124 g of CO2 (Carbon Brief, using DESNZ and NESO data). Generation only, not whole-life.
@@ -392,10 +366,31 @@ function fmtDate(iso) {
   const d = new Date(iso + 'T12:00:00');
   return isNaN(d) ? iso : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 }
+/* Asks the Google Sheet script for data. If a call fails (the script can be slow to wake up), it waits a moment and tries again, up to 3 times. */
 function api(params) {
-  return fetch(API_URL + '?' + new URLSearchParams(params).toString())
-    .then(r => r.json())
-    .then(d => { if (!d.ok) throw new Error(d.error || 'api_error'); return d; });
+  const url = API_URL + '?' + new URLSearchParams(params).toString();
+  const attempt = n => {
+    const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = ctl ? setTimeout(() => ctl.abort(), 20000) : null;
+    return fetch(url, ctl ? { signal: ctl.signal } : undefined)
+      .then(r => r.json())
+      .then(d => { if (!d.ok) throw new Error(d.error || 'api_error'); return d; })
+      .finally(() => { if (timer) clearTimeout(timer); })
+      .catch(err => n < 3 ? new Promise(done => setTimeout(done, 700 * n)).then(() => attempt(n + 1)) : Promise.reject(err));
+  };
+  return attempt(1);
+}
+/* Loads the details of many schools, a few at a time, so the Google script is not asked for everything at once.
+   Gives back a list of true and false, one for each school (false = that school did not load). */
+function loadAllDetails(list, limit) {
+  const ok = new Array(list.length).fill(false);
+  let next = 0;
+  const worker = () => {
+    if (next >= list.length) return Promise.resolve();
+    const i = next++;
+    return loadDetail(list[i].id).then(() => { ok[i] = true; }, () => { ok[i] = false; }).then(worker);
+  };
+  return Promise.all(Array.from({ length: Math.min(limit, list.length) }, worker)).then(() => ok);
 }
 
 let allSchools = [];     // every school that is switched on in the Sheet (used by Find your school)
@@ -439,14 +434,28 @@ function normalizeDetail(d) {
   d.milestones = milestonesFor(sol + win);
   return d;
 }
+/* A copy of the last good answers from the Sheet script is kept in this browser (localStorage). The next visit can then show
+   the schools and the total straight away, while the new answers load quietly in the background. */
+const CACHE_KEY = 'emc-map-cache-v1';
+const saved = { schools: null, details: {} };   // the raw answers, exactly as the Sheet script gave them
+function readSaved() {
+  try { const c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); return c && Array.isArray(c.schools) && c.details ? c : null; } catch (e) { return null; }
+}
+function writeSaved() {
+  try { localStorage.setItem(CACHE_KEY, JSON.stringify({ saved: Date.now(), schools: saved.schools, details: saved.details })); } catch (e) { /* storage full or switched off: the map still works */ }
+}
+function applyRawDetail(id, raw) {
+  setMilestonesFrom(raw.milestones);
+  const d = normalizeDetail(raw);
+  details[id] = d;
+  const s = allSchools.find(x => x.id === id);
+  if (s) { s.totals = d.totals; s.readings = d.totals.count; }
+  return d;
+}
 function loadDetail(id) {
   return api({ action: 'school', schoolId: id }).then(raw => {
-    setMilestonesFrom(raw.milestones);
-    const d = normalizeDetail(raw);
-    details[id] = d;
-    const s = allSchools.find(x => x.id === id);
-    if (s) { s.totals = d.totals; s.readings = d.totals.count; }
-    return d;
+    saved.details[id] = JSON.parse(JSON.stringify(raw)); // copy before the map changes it
+    return applyRawDetail(id, raw);
   });
 }
 
@@ -461,8 +470,9 @@ function comparison(kwh) {
   });
   if (!best) {
     if (kwh < MILESTONES[0].kwh) return 'A little bit of energy. Keep measuring!';
-    const last = MILESTONES[MILESTONES.length - 1];
-    best = { m: last, times: kwh / last.kwh };
+    // No milestone fits 1 to 60 times, so use the biggest one the energy has already reached (this avoids "0 times!").
+    const reached = MILESTONES.filter(m => m.kwh <= kwh), big = reached[reached.length - 1];
+    best = { m: big, times: kwh / big.kwh };
   }
   const n = Math.floor(best.times);
   const what = best.m.milestone.charAt(0).toLowerCase() + best.m.milestone.slice(1);
@@ -491,8 +501,9 @@ function countUp(el, from, to) {
 }
 
 function renderTotalBar() {
-  const total = schools.reduce((sum, s) => sum + s.totals.total, 0);
-  const active = schools.filter(s => s.readings > 0).length;
+  const ready = schools.filter(s => details[s.id]); // only schools whose readings have arrived are added up
+  const total = ready.reduce((sum, s) => sum + details[s.id].totals.total, 0);
+  const active = ready.filter(s => details[s.id].totals.count > 0).length;
   const newest = [...MILESTONES].reverse().find(m => m.kwh <= total);
   const badge = newest
     ? `<span class="total-badge"><span class="total-badge-icon">${esc(newest.icon)}</span><span><strong>Milestone unlocked!</strong> ${esc(newest.milestone)}</span></span>`
@@ -519,6 +530,13 @@ function renderTotalBar() {
 const panel = $('panel');
 const panelBody = $('panelBody');
 const hint = $('hint');
+// The header can be one row or two (on a tablet held upright). Tell the page how tall it is, so the hint and the compare bar sit just below it.
+const headerEl = document.querySelector('header');
+function placeOverlays() { document.documentElement.style.setProperty('--header-h', headerEl.getBoundingClientRect().height + 'px'); }
+placeOverlays();
+window.addEventListener('resize', placeOverlays);
+window.addEventListener('load', placeOverlays);
+if (typeof ResizeObserver !== 'undefined') new ResizeObserver(placeOverlays).observe(headerEl);
 $('panelClose').addEventListener('click', () => {
   panel.hidden = true; hint.style.display = '';
   Object.values(markers).forEach(m => m.getElement() && m.getElement().classList.remove('active'));
@@ -545,13 +563,15 @@ const WIND_ICON = `
 
 /* Plain words for the dials, so children do not have to read the numbers.
    Sun uses the share of the dial (so it works whichever unit the meter shows). Wind "Calm" means below the speed a turbine needs to turn. */
-function sunWord(reading) { const p = Number(reading) / SOLAR_MAX_LUX; return p < 0.15 ? 'Cloudy' : p < 0.45 ? 'Bright' : p < 0.75 ? 'Sunny' : 'Very sunny'; }
-function windWord(ms) { ms = Number(ms); return ms < WIND_CUT_IN / WIND_HEIGHT_FACTOR ? 'Calm' : ms < 6 ? 'Breezy' : ms < 9 ? 'Windy' : 'Very windy'; }
+function sunWord(reading) { const p = Number(reading) / SOLAR_MAX_READING; return p < 0.15 ? 'Cloudy' : p < 0.45 ? 'Bright' : p < 0.75 ? 'Sunny' : 'Very sunny'; }
+function windWord(ms) { ms = Number(ms); return ms < WIND_CUT_IN ? 'Calm' : ms < 6 ? 'Breezy' : ms < 9 ? 'Windy' : 'Very windy'; }
 
 /* A half-circle dial with a needle. The scale runs from 0 to max and the number sits underneath. */
-function dial(label, icon, reading, max, unit, color, word) {
+function dial(label, icon, reading, max, unit, color, word, frac, endLabel) {
   const cx = 70, cy = 66, r = 52, has = reading != null;
-  const p = has ? Math.max(0, Math.min(1, reading / max)) : 0;
+  const per = /^(\S+)\s+per\s+day$/.exec(String(unit)); // 'kWh per day' shows as 'kWh' with a small 'per day' under it, so both dials are the same height
+  // frac (0 to 1) places the needle. Without it the needle is placed by value / max. endLabel is the number at the far end of the dial.
+  const p = has ? Math.max(0, Math.min(1, frac != null ? frac : reading / max)) : 0;
   const pt = (q, rad) => { const th = Math.PI * (1 - q); return [(cx + rad * Math.cos(th)).toFixed(1), (cy - rad * Math.sin(th)).toFixed(1)]; };
   const [lx, ly] = pt(0, r), [rx, ry] = pt(1, r), [vx, vy] = pt(p, r), [nx, ny] = pt(p, r - 10);
   // The track always shows the full scale: pink at the low end, blue at the high end. The needle shows today's reading.
@@ -564,30 +584,22 @@ function dial(label, icon, reading, max, unit, color, word) {
   <div class="reading-card">
     <div class="reading-label">${label}</div>
     ${icon}
-    <svg class="dial" viewBox="0 0 140 86" role="img" aria-label="${esc(label)} dial: ${has ? esc(fmt(reading)) + ' ' + unit : 'no reading yet'}, on a scale from 0 to ${max}">
+    <svg class="dial" viewBox="0 0 140 86" role="img" aria-label="${esc(label)} dial: ${has ? esc(fmt(reading)) + ' ' + unit : 'no reading yet'}, on a scale from 0 to ${endLabel != null ? endLabel : max}">
       ${defs}${track}${value}${needle}<circle cx="${cx}" cy="${cy}" r="6" fill="#333745"/>
       <text x="${lx}" y="82" text-anchor="middle" class="dial-end">0</text>
-      <text x="${rx}" y="82" text-anchor="middle" class="dial-end">${fmt(max)}</text>
+      <text x="${rx}" y="82" text-anchor="middle" class="dial-end">${endLabel != null ? endLabel : fmt(max)}</text>
     </svg>
-    <div class="reading-pct">${has ? esc(fmt(reading)) + ' ' + unit : 'No reading yet'}</div>${has && word ? `<div class="reading-word">${esc(word)}</div>` : ''}
+    <div class="reading-pct">${has ? (per ? esc(fmt(reading)) + '\u00A0' + esc(per[1]) + '<span class="per-day">per day</span>' : esc(fmt(reading)) + '\u00A0' + unit) : 'No reading yet'}</div>${has && word ? `<div class="reading-word">${esc(word)}</div>` : ''}
   </div>`;
 }
 
 /* ------------------------------------------------------------------
-   The small chart in each school panel. There are four styles so Beth can pick one:
-   days     = the last 7 days, one bar per day with that day's readings combined (the one we use now)
-   growing  = our growing total, one bar per week (it only goes up)
-   weekly   = the energy made in each week
-   stickers = which weeks the school measured sun and wind
-   To try a style, add ?chart=days, ?chart=growing, ?chart=weekly or ?chart=stickers to the page address.
-   To see old data as if it were new, add ?today=2023-06-26 (a date just after a school's latest reading).
+   The small chart in each school panel: the last 7 days, one bar per day, with that day's readings combined.
+   Every bar is one purple colour (a mix of the sun pink and the wind blue), as Beth asked.
 ------------------------------------------------------------------- */
-const TREND_STYLE = 'days';
-const TREND_WEEKS = 6;
-function urlParam(name) { const m = new RegExp('[?&]' + name + '=([^&#]*)').exec((typeof location !== 'undefined' && location.search) || ''); return m ? decodeURIComponent(m[1]) : ''; }
 function pad2(n) { return (n < 10 ? '0' : '') + n; }
 function isoOf(dt) { return dt.getFullYear() + '-' + pad2(dt.getMonth() + 1) + '-' + pad2(dt.getDate()); }
-function todayLocalISO() { const o = urlParam('today'); return /^\d{4}-\d{2}-\d{2}$/.test(o) ? o : isoOf(new Date()); }
+function todayLocalISO() { return isoOf(new Date()); }
 function addDays(iso, n) { const p = iso.split('-').map(Number); return isoOf(new Date(p[0], p[1] - 1, p[2] + n, 12)); }
 function shortDay(iso) { const d = new Date(iso + 'T12:00:00'); return isNaN(d) ? iso : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); }
 
@@ -611,83 +623,36 @@ function dailyKwh(readings) {
   });
   return days;
 }
-/* The last few weeks, oldest first. The newest week is today and the 6 days before it. */
-function lastWeeks(readings, todayISO, count) {
-  const days = dailyKwh(readings), dates = Object.keys(days).sort(), weeks = [];
-  for (let i = count - 1; i >= 0; i--) {
-    const end = addDays(todayISO, -7 * i), start = addDays(end, -6);
-    const w = { start, end, solar: 0, wind: 0, hasSolar: false, hasWind: false, cumSolar: 0, cumWind: 0 };
-    dates.forEach(dt => {
-      const d = days[dt];
-      if (dt <= end) { w.cumSolar += d.solar; w.cumWind += d.wind; }
-      if (dt >= start && dt <= end) { w.solar += d.solar; w.wind += d.wind; w.hasSolar = w.hasSolar || d.hasSolar; w.hasWind = w.hasWind || d.hasWind; }
-    });
-    w.total = w.solar + w.wind; w.cumTotal = w.cumSolar + w.cumWind;
-    weeks.push(w);
-  }
-  return weeks;
-}
-function stackBar(label, value, sun, wind, maxV, tip, zeroKind) {
-  const flex = v => String(Math.round(v * 10000) / 10000);
+function dayBar(label, value, maxV, tip) {
   const h = value > 0 && maxV > 0 ? Math.max(8, Math.round((value / maxV) * 44)) : 0;
   const bar = value > 0
-    ? `<div class="tstack" style="height:${h}px"><i class="wind" style="flex:${flex(wind / value)}"></i><i class="sun" style="flex:${flex(sun / value)}"></i></div>`
-    : `<div class="tstack none${zeroKind ? ' ' + zeroKind : ''}"></div>`;
+    ? `<div class="tstack" style="height:${h}px"><i class="both"></i></div>`
+    : '<div class="tstack none"></div>';
   return `<div class="tb" title="${esc(tip)}"><span class="tv">${value > 0 ? fmt(value) : ''}</span>${bar}<span class="td">${esc(label)}</span></div>`;
 }
 function trendHtml(readings) {
-  const asked = urlParam('chart');
-  const style = ['days', 'growing', 'weekly', 'stickers'].indexOf(asked) >= 0 ? asked : TREND_STYLE;
-  const weeks = lastWeeks(readings, todayLocalISO(), TREND_WEEKS);
-  const now = weeks[weeks.length - 1];
-  const name = i => { const ago = weeks.length - 1 - i; return ago === 0 ? 'This week' : ago === 1 ? 'Last week' : ago + ' wks ago'; };
-  const dates = w => shortDay(w.start) + ' to ' + shortDay(w.end);
-  const key = '<div class="trend-key"><span><i class="k-sun"></i>Sun</span><span><i class="k-wind"></i>Wind</span></div>';
-  let label, body, note, showKey = true;
-  if (style === 'days') {
-    // The 7 days ending today. If the school's latest reading is older than that, the 7 days ending on its latest reading.
-    // Readings on the same day are combined into one bar (sun and wind stacked).
-    const byDay = dailyKwh(readings), loggedDates = Object.keys(byDay).sort();
-    const latest = loggedDates[loggedDates.length - 1], today = todayLocalISO();
-    const end = latest && latest < addDays(today, -6) ? latest : today;
-    const win = [];
-    for (let i = 6; i >= 0; i--) {
-      const date = addDays(end, -i), d = byDay[date];
-      win.push({ date, solar: d ? d.solar : 0, wind: d ? d.wind : 0, total: d ? d.solar + d.wind : 0, hasSolar: !!(d && d.hasSolar), hasWind: !!(d && d.hasWind) });
-    }
-    const max = Math.max.apply(null, win.map(d => d.total)) || 0;
-    const sum = win.reduce((s, d) => s + d.total, 0);
-    label = end === today ? 'Energy from the last 7 days (kWh)' : 'Energy from the 7 days up to ' + fmtDate(end) + ' (kWh)';
-    body = '<div class="trend">' + win.map(d => {
-      const measured = d.hasSolar || d.hasWind, windOnly = d.hasWind && !d.hasSolar;
-      const zero = measured && d.total === 0 ? (windOnly ? 'zero-wind' : 'zero-sun') : '';
-      const tip = shortDay(d.date) + ': ' + (d.total > 0 ? fmt(d.total) + ' kWh (sun ' + fmt(d.solar) + ', wind ' + fmt(d.wind) + ')'
-        : measured ? 'measured, but ' + (windOnly ? 'not enough wind to turn a turbine' : 'not enough sun or wind to make energy') : 'no reading');
-      return stackBar(shortDay(d.date), d.total, d.solar, d.wind, max, tip, zero);
-    }).join('') + '</div>';
-    note = sum > 0 ? 'Together, these 7 days could make ' + fmt(sum) + ' kWh. Great job!'
-      : 'These days were too calm or dull to make energy. Try again on a sunnier or windier day!';
-  } else if (style === 'weekly') {
-    const max = Math.max.apply(null, weeks.map(w => w.total)) || 0;
-    label = 'Energy each week (kWh)';
-    body = '<div class="trend">' + weeks.map((w, i) => stackBar(name(i), w.total, w.solar, w.wind, max, dates(w) + ': ' + (w.total > 0 ? fmt(w.total) + ' kWh' : 'no readings'))).join('') + '</div>';
-    note = now.total > 0 ? "This week's readings added " + fmt(now.total) + ' kWh. Great job!'
-      : max > 0 ? 'No reading yet this week. Add one in your portal!'
-      : 'No readings in the last ' + TREND_WEEKS + ' weeks. Add one in your portal and a bar will appear!';
-  } else if (style === 'stickers') {
-    showKey = false;
-    label = 'Weeks we measured';
-    body = '<div class="trend">' + weeks.map((w, i) => `<div class="tb" title="${esc(dates(w))}"><div class="sticker-icons"><span class="${w.hasSolar ? 'on' : 'off'}">${SUN_ICON}</span><span class="${w.hasWind ? 'on' : 'off'}">${WIND_ICON}</span></div><span class="td">${esc(name(i))}</span></div>`).join('') + '</div>';
-    const n = weeks.filter(w => w.hasSolar || w.hasWind).length;
-    note = n === 0 ? 'No readings in the last ' + TREND_WEEKS + ' weeks. Add one in your portal to earn a sticker!'
-      : 'We measured in ' + n + ' of the last ' + TREND_WEEKS + ' weeks.' + (now.hasSolar || now.hasWind ? ' Great job!' : ' Add a reading this week to earn another!');
-  } else {
-    label = 'Our growing total (kWh)';
-    body = '<div class="trend">' + weeks.map((w, i) => stackBar(name(i), w.cumTotal, w.cumSolar, w.cumWind, now.cumTotal, dates(w) + ': ' + fmt(w.cumTotal) + ' kWh so far')).join('') + '</div>';
-    note = now.total > 0 ? "This week's readings added " + fmt(now.total) + ' kWh. Great job!'
-      : 'Our total is ' + fmt(now.cumTotal) + ' kWh so far. Add a reading to make it grow!';
+  // The 7 days ending today. If the school's latest reading is older than that, the 7 days ending on its latest reading.
+  // Readings on the same day are combined into one bar (sun and wind added together).
+  const byDay = dailyKwh(readings), loggedDates = Object.keys(byDay).sort();
+  const latest = loggedDates[loggedDates.length - 1], today = todayLocalISO();
+  const end = latest && latest < addDays(today, -6) ? latest : today;
+  const win = [];
+  for (let i = 6; i >= 0; i--) {
+    const date = addDays(end, -i), d = byDay[date];
+    win.push({ date, solar: d ? d.solar : 0, wind: d ? d.wind : 0, total: d ? d.solar + d.wind : 0, hasSolar: !!(d && d.hasSolar), hasWind: !!(d && d.hasWind) });
   }
-  return `<div class="trend-label">${label}</div>${showKey ? key : ''}${body}<div class="trend-note">${esc(keepEnd(note))}</div>`;
+  const max = Math.max.apply(null, win.map(d => d.total)) || 0;
+  const sum = win.reduce((s, d) => s + d.total, 0);
+  const label = end === today ? 'Energy from the last 7 days (kWh)' : 'Energy from the 7 days up to ' + fmtDate(end) + ' (kWh)';
+  const body = '<div class="trend">' + win.map(d => {
+    const measured = d.hasSolar || d.hasWind, windOnly = d.hasWind && !d.hasSolar;
+    const tip = shortDay(d.date) + ': ' + (d.total > 0 ? fmt(d.total) + ' kWh (sun ' + fmt(d.solar) + ', wind ' + fmt(d.wind) + ')'
+      : measured ? 'measured, but ' + (windOnly ? 'not enough wind to turn a turbine' : 'not enough sun or wind to make energy') : 'no reading');
+    return dayBar(shortDay(d.date), d.total, max, tip);
+  }).join('') + '</div>';
+  const note = sum > 0 ? 'Together, these 7 days could make ' + fmt(sum) + '\u00A0kWh. Great job!'
+    : 'These days were too calm or dull to make energy. Try again on a sunnier or windier day!';
+  return `<div class="trend-label">${label}</div>${body}<div class="trend-note">${esc(keepEnd(note))}</div>`;
 }
 
 function renderPanel(school, d) {
@@ -702,13 +667,22 @@ function renderPanel(school, d) {
         <div class="more-text">This school hasn't measured any sun or wind yet. Once a reading is added, its energy will show up here.</div>
       </div>
       <div class="panel-btn-row">
-        <a class="panel-btn primary" href="${PORTAL_URL}" target="_top" rel="noopener">Go to my portal</a>
+        <a class="panel-btn primary" href="${PORTAL_URL}" target="_blank" rel="noopener">Go to my portal</a>
       </div>`;
     return;
   }
   const last = readings[readings.length - 1];
-  const lastSolar = [...readings].reverse().find(r => r.type === 'solar');
-  const lastWind = [...readings].reverse().find(r => r.type === 'wind');
+  // The dials show the newest day of each kind. Several readings on that day count as their average,
+  // the same rule the totals and the chart use, so the dial and the chart bar always agree.
+  const latestDay = type => {
+    const rs = readings.filter(r => r.type === type && r.kwh != null);
+    if (!rs.length) return null;
+    const day = rs[rs.length - 1].date, same = rs.filter(r => r.date === day);
+    const mean = f => same.reduce((a, r) => a + f(r), 0) / same.length;
+    return { kwh: mean(r => r.kwh), reading: mean(r => Number(r.reading)) };
+  };
+  const lastSolar = latestDay('solar');
+  const lastWind = latestDay('wind');
 
   const unlocked = d.milestones.unlocked;
   const lastUnlocked = unlocked[unlocked.length - 1];
@@ -721,7 +695,7 @@ function renderPanel(school, d) {
     <div class="panel-region">Latest reading: ${esc(fmtDate(last.date))}</div>
     <div class="reading-grid">
       ${dial('Solar', SUN_ICON, lastSolar ? lastSolar.kwh : null, SOLAR_MAX_KWH, 'kWh per day', '#EA168E', lastSolar ? sunWord(lastSolar.reading) : '')}
-      ${dial('Wind', WIND_ICON, lastWind ? lastWind.reading : null, WIND_MAX_MS, 'm/s', '#1EAFED', lastWind ? windWord(lastWind.reading) : '')}
+      ${dial('Wind', WIND_ICON, lastWind ? lastWind.kwh : null, WIND_MAX_KWH, 'kWh per\u00A0day', '#1EAFED', lastWind ? windWord(lastWind.reading) : '', lastWind ? Math.min(1, Number(lastWind.reading) / WIND_MAX_MS) : 0, fmt(WIND_MAX_KWH))}
     </div>
     <div class="relatable">
       <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1EAFED" d="M13 2 4 14h6l-1 8 10-13h-6z"/></svg>
@@ -735,7 +709,7 @@ function renderPanel(school, d) {
       ${trend}
     </div>
     <div class="panel-btn-row">
-      <a class="panel-btn primary" href="${PORTAL_URL}" target="_top" rel="noopener">Go to my portal</a>
+      <a class="panel-btn primary" href="${PORTAL_URL}" target="_blank" rel="noopener">Go to my portal</a>
     </div>
   `;
   const ep = $('energyInfoPanel'); if (ep) ep.addEventListener('click', openEnergyInfo);
@@ -890,7 +864,7 @@ function openEnergyInfo() {
       <li><strong>Sun:</strong> ${PANEL_M2} m² of solar panels that are ${Math.round(PANEL_EFF * 100)}% efficient, with ${SUN_HOURS} hours of sun.</li>
       <li><strong>Wind:</strong> a wind turbine in your town with a rotor about ${diameter} m wide (${ROTOR_M2} m²) that is ${Math.round(WIND_EFF * 100)}% efficient, with ${WIND_HOURS} hours at that wind speed.</li>
     </ul>
-    <p class="m-text">${WIND_PREVIEW_NEW ? `Wind is slower near the ground than high up where a turbine sits. So we count your wind speed as ${WIND_HEIGHT_FACTOR} times faster. ` : ''}A turbine does not turn when the wind is below ${WIND_CUT_IN} m/s, so it makes no energy. A turbine makes the most energy at ${WIND_MAX_MS} m/s, so faster wind is counted as ${WIND_MAX_MS} m/s.</p>
+    <p class="m-text">A turbine does not turn when the wind is below ${WIND_CUT_IN} m/s, so it makes no energy. A turbine makes the most energy at ${WIND_MAX_MS} m/s, so faster wind is counted as ${WIND_MAX_MS} m/s.</p>
     <p class="m-text">If a school logs more than once in a day, we use the average for that day. So logging more often does not make the total bigger.</p>
     <p class="m-text">Sun and wind change with the weather, so one day tells us only a little. The best way to learn is to measure on many days.</p>
     `);
@@ -985,7 +959,7 @@ function schoolStats(school, d) {
   const t = d.totals;
   return {
     label: schoolLabel(school), total: t.total, solar: t.solar, wind: t.wind, count: t.count, days: t.days, avg: t.days ? t.total / t.days : 0,
-    sunLevel: levelOf(avgOf(d.readings, 'solar'), SOLAR_MAX_LUX),
+    sunLevel: levelOf(avgOf(d.readings, 'solar'), SOLAR_MAX_READING),
     windLevel: levelOf(avgOf(d.readings, 'wind'), WIND_MAX_MS)
   };
 }
@@ -1012,7 +986,7 @@ function renderCompare(stats, a, b) {
     <div class="data-table-wrap"><table class="cmp">
       <thead><tr><th></th>${stats.map((s, i) => `<th><span class="dot" style="background:${CMP_COLORS[i]}"></span>${esc(s.label)}</th>`).join('')}</tr></thead>
       <tbody>
-        ${barRow('Total energy we could make', 'total', s => kwh(s.total))}
+        ${barRow('Total energy measured', 'total', s => kwh(s.total))}
         ${barRow('From the sun', 'solar', s => withIcon(kwh(s.solar), s.sunLevel, sunStrengthIcon, 'Sun'))}
         ${barRow('From the wind', 'wind', s => withIcon(kwh(s.wind), s.windLevel, windStrengthIcon, 'Wind'))}
         ${barRow('Average per day', 'avg', s => kwh(s.avg))}
@@ -1089,17 +1063,55 @@ document.addEventListener('click', e => { if (!e.target.closest('.find-wrap')) {
 map.setView([53.5, -2.5], 6);
 totalBar.innerHTML = '<div class="total-stat-text"><span class="total-sub">Loading schools…</span></div>';
 
+/* Pins appear as soon as the school list arrives. The total is added up once the schools' readings have arrived.
+   If this browser has saved data from an earlier visit, that is shown first, and then everything is refreshed quietly. */
+function showPins() {
+  schools = allSchools.filter(s => s.readings > 0);                       // schools with a pin
+  const ids = {}; schools.forEach(sc => { ids[sc.id] = true; });
+  Object.keys(markers).forEach(id => { if (!ids[id]) { pinLayer.removeLayer(markers[id]); delete markers[id]; } });  // no longer on the map
+  const firstTime = Object.keys(markers).length === 0;
+  schools.forEach(addMarker);
+  if (firstTime && schools.length) map.fitBounds(L.latLngBounds(schools.map(sc => [sc.latitude, sc.longitude])), { padding: [40, 40] });
+}
+function addNote(text, withRetry) {
+  const box = totalBar.querySelector('.total-stat-text');
+  if (box) box.insertAdjacentHTML('beforeend', '<span class="total-sub">' + text + (withRetry ? ' <button type="button" style="all:unset;cursor:pointer;text-decoration:underline;font-weight:700" onclick="location.reload()">Try again</button>' : '') + '</span>');
+}
+
+let showedSaved = false;
+const old = readSaved();
+if (old) {
+  try {
+    allSchools = old.schools.filter(sc => sc.showOnMap).map(sc => Object.assign({}, sc));
+    Object.keys(old.details).forEach(id => { if (allSchools.some(sc => sc.id === id)) { saved.details[id] = old.details[id]; applyRawDetail(id, JSON.parse(JSON.stringify(old.details[id]))); } });
+    saved.schools = old.schools;
+    showPins(); renderTotalBar(); showedSaved = true;
+  } catch (e) { allSchools = []; Object.keys(details).forEach(id => delete details[id]); showedSaved = false; }
+}
+if (!showedSaved) totalBar.innerHTML = '<div class="total-stat-text"><span class="total-sub">Loading schools…</span></div>';
+
 api({ action: 'schools' })
   .then(d => {
     // "Show on map" in the Schools tab decides which schools are included (e.g. private homes stay hidden).
-    allSchools = d.schools.filter(s => s.showOnMap);
-    const withData = allSchools.filter(s => s.readings > 0);
+    saved.schools = d.schools;
+    allSchools = d.schools.filter(sc => sc.showOnMap);
+    Object.keys(saved.details).forEach(id => { if (!allSchools.some(sc => sc.id === id)) delete saved.details[id]; });
+    allSchools.forEach(sc => { if (details[sc.id]) { sc.totals = details[sc.id].totals; sc.readings = details[sc.id].totals.count; } }); // keep what we already know
+    showPins();                                                            // the pins show now, before the readings arrive
+    if (!showedSaved) totalBar.innerHTML = '<div class="total-stat-text"><span class="total-sub">Adding up the energy…</span></div>';
+    const withData = allSchools.filter(sc => sc.readings > 0);
     // Load every school with readings, so the totals and milestones use the new formulas.
-    return Promise.all(withData.map(s => loadDetail(s.id))).then(() => { schools = withData; });
+    return loadAllDetails(withData, 8).then(() => withData);
   })
-  .then(() => { renderTotalBar(); addMarkers(); })
+  .then(withData => {
+    showPins(); renderTotalBar();
+    writeSaved();
+    const missing = withData.filter(sc => !details[sc.id]).length;       // failed 3 times and nothing saved to fall back on
+    if (missing) addNote((missing === 1 ? 'One school' : missing + ' schools') + ' did not load.', true);
+  })
   .catch(() => {
-    totalBar.innerHTML = '<div class="total-stat-text"><span class="total-sub">We couldn\'t load the schools just now. Please refresh the page.</span></div>';
+    if (showedSaved) addNote('Showing the last saved readings. We could not check for new ones.', true);
+    else totalBar.innerHTML = '<div class="total-stat-text"><span class="total-sub">We couldn\'t load the schools just now. Please refresh the page.</span></div>';
   });
 
 </script>
